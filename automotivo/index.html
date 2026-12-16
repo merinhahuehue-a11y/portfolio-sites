@@ -65,7 +65,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:560px){.g6{grid-template-columns:1fr}.ph{grid-template-columns:1fr}.ph img:first-child{grid-row:auto;min-height:260px}}
 .hero>.wrap{width:100%}
 /* ===== ENH: camada de interação compartilhada ===== */
-#enh-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--enh-ac,#c9a45c);box-shadow:0 0 14px var(--enh-ac,#c9a45c);z-index:99}
+#enh-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform;background:var(--enh-ac,#c9a45c);box-shadow:0 0 14px var(--enh-ac,#c9a45c);z-index:99}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 .hero{position:relative;overflow:hidden}
@@ -91,6 +91,10 @@ input[type=range].rg::-webkit-slider-thumb{-webkit-appearance:none;width:24px;he
 input[type=range].rg::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--enh-ac,#c9a45c);cursor:pointer}
 @media(max-width:600px){.demo-pill .long{display:none}.demo-pill{bottom:24px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+[data-par]{will-change:transform}
+html{-webkit-text-size-adjust:100%}
+.stats b,.stat b,.nm b,.hs b,.numbers b{font-variant-numeric:tabular-nums}
 
 
 .dg{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
@@ -211,7 +215,7 @@ if(hero&&!reduce){
 var pars=$$('[data-par]');
 function onScroll(){
   var y=window.scrollY||0,h=document.documentElement.scrollHeight-innerHeight;
-  bar.style.width=(h>0?y/h*100:0)+'%';
+  bar.style.transform='scaleX('+(h>0?y/h:0)+')';
   if(header)header.classList.toggle('sc',y>30);
   if(hbg&&y<innerHeight*1.4)hbg.style.transform='translate3d(0,'+(y*.22)+'px,0)';
   if(!reduce)pars.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom<-100||r.top>innerHeight+100)return;var d=(r.top+r.height/2-innerHeight/2)/innerHeight;p.style.translate='0 '+(d*-(+p.dataset.par))+'px'});
@@ -227,7 +231,7 @@ $$('.reveal').forEach(function(el){io.observe(el)});
 function parse(t){var m=t.match(/(\d[\d.]*(?:,\d+)?)/);if(!m)return null;var raw=m[1],dec=raw.indexOf(',')>-1?raw.split(',')[1].length:0,val=parseFloat(raw.replace(/\./g,'').replace(',','.'));return{pre:t.slice(0,m.index),suf:t.slice(m.index+raw.length),val:val,dec:dec,thou:raw.indexOf('.')>-1}}
 function fmt(v,d,th){var s=v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:th});return s}
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,p=el._p;if(reduce)return;var t0=null,dur=1900;(function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,3);el.textContent=p.pre+fmt(p.val*ease,p.dec,p.thou)+p.suf;if(k<1)requestAnimationFrame(step)})(performance.now())})},{threshold:.5});
-var seen=[];(C.count||[]).forEach(function(sel){$$(sel).forEach(function(el){if(seen.indexOf(el)>-1)return;seen.push(el);var p=parse(el.textContent);if(!p)return;el._p=p;if(!reduce)el.textContent=p.pre+fmt(0,p.dec,p.thou)+p.suf;cio.observe(el)})});
+var seen=[];(C.count||[]).forEach(function(sel){$$(sel).forEach(function(el){if(seen.indexOf(el)>-1)return;seen.push(el);var p=parse(el.textContent);if(!p)return;el._p=p;if(!reduce){var fin=el.textContent;var w=el.getBoundingClientRect().width;el.style.display='inline-block';el.style.minWidth=w+'px';el.style.whiteSpace='nowrap';el.textContent=p.pre+fmt(0,p.dec,p.thou)+p.suf}cio.observe(el)})});
 window.ENHU={$:$,$$:$$,reduce:reduce,wa:function(msg){return 'https://wa.me/5531975014164?text='+encodeURIComponent(msg)},range:function(r){var f=function(){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')};r.addEventListener('input',f);f()}};
 })();
 </script>
