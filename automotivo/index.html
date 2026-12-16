@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b11;--bg2:#0c111b;--card:#111826;--ac:#4a86e8;--ac2:#7aa8f0;--or:#ff6a2b;--tx:#eaf0ff;--mut:#9aa9c9;--ln:rgba(120,160,255,.18)}
+:root{--enh-ac:#ff6a2b;--enh-on:#fff;--enh-spot:rgba(74,134,232,.2);--enh-line:rgba(120,160,255,.28);--enh-hdr:rgba(8,11,17,.94);--bg:#080b11;--bg2:#0c111b;--card:#111826;--ac:#4a86e8;--ac2:#7aa8f0;--or:#ff6a2b;--tx:#eaf0ff;--mut:#9aa9c9;--ln:rgba(120,160,255,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--tx);font-family:Barlow,system-ui,sans-serif;line-height:1.6}
@@ -64,6 +64,59 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:900px){nav ul{display:none}.g6{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.strip .wrap{grid-template-columns:1fr 1fr}section{padding:76px 0}}
 @media(max-width:560px){.g6{grid-template-columns:1fr}.ph{grid-template-columns:1fr}.ph img:first-child{grid-row:auto;min-height:260px}}
 .hero>.wrap{width:100%}
+/* ===== ENH: camada de interação compartilhada ===== */
+#enh-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--enh-ac,#c9a45c);box-shadow:0 0 14px var(--enh-ac,#c9a45c);z-index:99}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.hero{position:relative;overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:-8% 0;z-index:0;background-size:cover;background-position:center;will-change:transform;animation:enhzoom 18s ease-out both}
+@keyframes enhzoom{from{scale:1.12}to{scale:1.02}}
+[data-spot]{position:relative}
+[data-spot]::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),var(--enh-spot,rgba(201,164,92,.16)),transparent 70%);opacity:0;transition:opacity .3s}
+[data-spot]:hover::after{opacity:1}
+header.sc{background:var(--enh-hdr,rgba(14,13,11,.86))!important;backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--enh-line,rgba(255,255,255,.1))}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(37,211,102,.55);animation:enhping 2.4s infinite}
+.wa{transition:transform .25s}.wa:hover{transform:scale(1.08)}
+@keyframes enhping{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.demo-pill{position:fixed;left:18px;bottom:24px;z-index:90;display:flex;gap:10px;align-items:center;background:rgba(18,18,22,.9);backdrop-filter:blur(10px);color:#fff!important;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px 10px 12px;font:600 12.5px/1.25 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .25s}
+.demo-pill:hover{transform:translateY(-2px)}
+.demo-pill i{width:8px;height:8px;border-radius:50%;background:#d08a5f;flex:none}
+.demo-pill b{color:#e9b58f;font-weight:600}
+.chip{font:inherit;cursor:pointer;border-radius:999px;padding:9px 18px;border:1px solid var(--enh-line,rgba(255,255,255,.2));background:transparent;color:inherit;font-size:.9rem;transition:all .22s}
+.chip:hover{border-color:var(--enh-ac,#c9a45c)}
+.chip.on{background:var(--enh-ac,#c9a45c);border-color:var(--enh-ac,#c9a45c);color:var(--enh-on,#17130b);font-weight:600}
+input[type=range].rg{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--enh-ac,#c9a45c) var(--p,50%),rgba(128,128,128,.3) var(--p,50%));outline:none}
+input[type=range].rg::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid var(--enh-ac,#c9a45c);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+input[type=range].rg::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--enh-ac,#c9a45c);cursor:pointer}
+@media(max-width:600px){.demo-pill .long{display:none}.demo-pill{bottom:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+
+.dg{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:stretch}
+.dg-l{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:34px;display:grid;gap:22px;align-content:start}
+.dc{display:flex;flex-wrap:wrap;gap:10px}
+.dc .chip{color:var(--tx);font-weight:600;border-radius:8px;padding:12px 18px}
+.md{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:14px 16px;font:inherit}
+.md:focus{outline:none;border-color:var(--ac)}
+.dg-r{background:linear-gradient(150deg,#1a2438,#0d121c);border:1px solid var(--ln);border-radius:14px;padding:34px;display:flex;flex-direction:column;gap:16px}
+.dg-r ul{list-style:none;display:grid;gap:10px;margin-bottom:12px}
+.dg-r li{display:flex;gap:12px;align-items:center;font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;text-transform:uppercase;font-weight:800;animation:txin .4s both}
+.dg-r li::before{content:"✓";color:var(--or)}
+.dg-r li.empty{font:500 1rem Barlow,sans-serif;text-transform:none;color:var(--mut)}
+.dg-r li.empty::before{content:""}
+@keyframes txin{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.dg-r .btn{margin-top:auto;text-align:center}
+.sv.hit{border-color:var(--or);box-shadow:0 0 0 1px var(--or),0 18px 40px -20px rgba(255,106,43,.55);transform:translateY(-5px)}
+.sv.hit::before{width:100%}
+.sv.hit .i{background:var(--or);color:#fff}
+.sv{transition:.35s}
+html,body{overflow-x:clip}
+.strip .wrap>div{min-width:0}
+.ph img{transition:transform .9s}.ph img:hover{transform:scale(1.04)}.ph img{will-change:transform}
+.strip b{transition:color .3s}
+@media(max-width:900px){.dg{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -85,15 +138,37 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div><b>Orçamento claro</b>antes de começar</div><div><b>Garantia</b>em peças e serviço</div><div><b>Scanner</b>diagnóstico completo</div><div><b>Acompanhe</b>cada etapa no WhatsApp</div>
 </div></div>
 
+<section class="alt" id="diagnostico"><div class="wrap">
+  <div class="head"><span class="pill">Diagnóstico rápido</span><h2>O que o seu carro está pedindo?</h2><p>Marque o que você percebeu. Mostramos o serviço indicado e você já chama no WhatsApp.</p></div>
+  <div class="dg">
+    <div class="dg-l">
+      <div class="dc">
+        <button class="chip" data-s="1">Barulho ao frear</button>
+        <button class="chip" data-s="2">Luz de injeção acesa</button>
+        <button class="chip" data-s="4">Volante tremendo ou carro puxando</button>
+        <button class="chip" data-s="5">Ar-condicionado fraco</button>
+        <button class="chip" data-s="3">Hora de trocar o óleo</button>
+        <button class="chip" data-s="0">Viagem longa chegando</button>
+      </div>
+      <input id="md" class="md" placeholder="Modelo e ano do carro (opcional)">
+    </div>
+    <div class="dg-r">
+      <span class="pill">Indicado para você</span>
+      <ul id="dgl"><li class="empty">Marque um ou mais itens ao lado.</li></ul>
+      <a class="btn" id="dga" href="#" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
 <section id="servicos"><div class="wrap">
   <div class="head"><span class="pill">Serviços</span><h2>Tudo o que o seu carro precisa</h2><p>Manutenção preventiva e corretiva em um só lugar.</p></div>
   <div class="g6">
-    <div class="sv"><div class="i">01</div><h3>Revisão completa</h3><p>Checklist em dezenas de itens para evitar surpresas na estrada.</p></div>
-    <div class="sv"><div class="i">02</div><h3>Freios e suspensão</h3><p>Pastilhas, discos e amortecedores com ajuste de precisão.</p></div>
-    <div class="sv"><div class="i">03</div><h3>Diagnóstico com scanner</h3><p>Leitura eletrônica para achar a causa real da luz de injeção.</p></div>
-    <div class="sv"><div class="i">04</div><h3>Troca de óleo e filtros</h3><p>Produtos adequados à especificação do seu motor.</p></div>
-    <div class="sv"><div class="i">05</div><h3>Alinhamento e balanceamento</h3><p>Mais estabilidade, economia e vida útil dos pneus.</p></div>
-    <div class="sv"><div class="i">06</div><h3>Ar-condicionado</h3><p>Higienização e carga de gás para o conforto o ano todo.</p></div>
+    <div class="sv" data-k="0"><div class="i">01</div><h3>Revisão completa</h3><p>Checklist em dezenas de itens para evitar surpresas na estrada.</p></div>
+    <div class="sv" data-k="1"><div class="i">02</div><h3>Freios e suspensão</h3><p>Pastilhas, discos e amortecedores com ajuste de precisão.</p></div>
+    <div class="sv" data-k="2"><div class="i">03</div><h3>Diagnóstico com scanner</h3><p>Leitura eletrônica para achar a causa real da luz de injeção.</p></div>
+    <div class="sv" data-k="3"><div class="i">04</div><h3>Troca de óleo e filtros</h3><p>Produtos adequados à especificação do seu motor.</p></div>
+    <div class="sv" data-k="4"><div class="i">05</div><h3>Alinhamento e balanceamento</h3><p>Mais estabilidade, economia e vida útil dos pneus.</p></div>
+    <div class="sv" data-k="5"><div class="i">06</div><h3>Ar-condicionado</h3><p>Higienização e carga de gás para o conforto o ano todo.</p></div>
   </div>
 </div></section>
 
@@ -117,5 +192,55 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 <footer><div class="wrap"><span>© Torque Prime · Nova Lima, MG</span><span>Página de demonstração. Marca e textos fictícios.</span></div></footer>
 <a class="wa" href="https://wa.me/5531975014164" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.200 1.200-4.300-.3-.4c-1-1.600-1.500-3.300-1.500-5.200C5.600 9.800 10.300 5.200 16 5.200s10.400 4.600 10.400 10.300S21.700 25.800 16 25.800zm5.700-7.700c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6.100-.1.300-.4.500-.5.200-.2.200-.3.300-.5.100-.2.100-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.400 4.700.8.300 1.400.5 1.800.6.800.2 1.500.2 2 .1.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.1-.3-.2-.6-.4z"/></svg></a>
+<a class="demo-pill" href="../captacao/#contato"><i></i><span><b>Página de demonstração</b><span class="long"> · quer um site assim? Fale com o Israel</span></span></a>
+<script>window.ENH={"reveal": [".hero .wrap>*", ".strip .wrap>div", ".head", ".dg-l", ".dg-r", ".sv", ".two>div", ".cta-b"], "spot": [".sv", ".dg-l"], "count": []};</script>
+<script>(function(){
+var C=window.ENH||{};
+var $=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var bar=document.createElement('div');bar.id='enh-bar';document.body.appendChild(bar);
+var header=$('header'),hero=$('.hero'),hbg=null;
+if(hero&&!reduce){
+  var bi=getComputedStyle(hero).backgroundImage;
+  if(bi&&bi!=='none'){
+    hero.style.background='none';
+    hbg=document.createElement('div');hbg.className='hero-bg';hbg.style.backgroundImage=bi;
+    hero.insertBefore(hbg,hero.firstChild);
+  }
+}
+var pars=$$('[data-par]');
+function onScroll(){
+  var y=window.scrollY||0,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(h>0?y/h*100:0)+'%';
+  if(header)header.classList.toggle('sc',y>30);
+  if(hbg&&y<innerHeight*1.4)hbg.style.transform='translate3d(0,'+(y*.22)+'px,0)';
+  if(!reduce)pars.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom<-100||r.top>innerHeight+100)return;var d=(r.top+r.height/2-innerHeight/2)/innerHeight;p.style.translate='0 '+(d*-(+p.dataset.par))+'px'});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* revelar ao rolar */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+(C.reveal||[]).forEach(function(sel){$$(sel).forEach(function(el,i){if(el.classList.contains('reveal'))return;el.classList.add('reveal');var sib=el.parentElement?Array.prototype.indexOf.call(el.parentElement.children,el):i;el.style.setProperty('--d',Math.min(sib,5)*.09+'s');io.observe(el)})});
+$$('.reveal').forEach(function(el){io.observe(el)});
+/* brilho nos cartões */
+(C.spot||[]).forEach(function(sel){$$(sel).forEach(function(c){c.setAttribute('data-spot','');c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})})});
+/* contadores: lê o número do próprio texto */
+function parse(t){var m=t.match(/(\d[\d.]*(?:,\d+)?)/);if(!m)return null;var raw=m[1],dec=raw.indexOf(',')>-1?raw.split(',')[1].length:0,val=parseFloat(raw.replace(/\./g,'').replace(',','.'));return{pre:t.slice(0,m.index),suf:t.slice(m.index+raw.length),val:val,dec:dec,thou:raw.indexOf('.')>-1}}
+function fmt(v,d,th){var s=v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:th});return s}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,p=el._p;if(reduce)return;var t0=null,dur=1900;(function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur),ease=1-Math.pow(1-k,3);el.textContent=p.pre+fmt(p.val*ease,p.dec,p.thou)+p.suf;if(k<1)requestAnimationFrame(step)})(performance.now())})},{threshold:.5});
+var seen=[];(C.count||[]).forEach(function(sel){$$(sel).forEach(function(el){if(seen.indexOf(el)>-1)return;seen.push(el);var p=parse(el.textContent);if(!p)return;el._p=p;if(!reduce)el.textContent=p.pre+fmt(0,p.dec,p.thou)+p.suf;cio.observe(el)})});
+window.ENHU={$:$,$$:$$,reduce:reduce,wa:function(msg){return 'https://wa.me/5531975014164?text='+encodeURIComponent(msg)},range:function(r){var f=function(){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')};r.addEventListener('input',f);f()}};
+})();
+</script>
+<script>(function(){var U=ENHU,N=["Revisão completa", "Freios e suspensão", "Diagnóstico com scanner", "Troca de óleo e filtros", "Alinhamento e balanceamento", "Ar-condicionado"],on={};
+var cs=U.$$('.dc .chip'),svs=U.$$('.sv'),ul=U.$('#dgl'),a=U.$('#dga'),md=U.$('#md');
+function render(){var ks=Object.keys(on).filter(function(k){return on[k]}).map(Number);
+ cs.forEach(function(c){c.classList.toggle('on',!!on[c.dataset.s])});
+ svs.forEach(function(s){s.classList.toggle('hit',ks.indexOf(+s.dataset.k)>-1)});
+ var uniq=[];ks.forEach(function(k){if(uniq.indexOf(k)<0)uniq.push(k)});
+ ul.innerHTML=uniq.length?uniq.map(function(k){return '<li>'+N[k]+'</li>'}).join(''):'<li class="empty">Marque um ou mais itens ao lado.</li>';
+ var m=uniq.length?'Olá! Preciso de: '+uniq.map(function(k){return N[k]}).join(', ')+'.':'Olá! Quero agendar um serviço.';
+ if(md.value.trim())m+=' Carro: '+md.value.trim()+'.';a.href=U.wa(m)}
+cs.forEach(function(c){c.addEventListener('click',function(){on[c.dataset.s]=!on[c.dataset.s];render()})});md.addEventListener('input',render);render();
+})();</script>
 </body>
 </html>
